@@ -104,6 +104,10 @@ IR.textContent = this.instructionRegister;
 AR.textContent = this.addressRegister;
 ```
 
+### **errorOutput**
+
+Outputs an error message passed as a parameter.
+
 ### **execute**
 
 Executes each instruction within a `while` loop by first calling `this.fetchNextInstruction()`:

@@ -182,6 +182,15 @@ button:focus-visible {
     font-family: Consolas, monospace;
 }
 
+#standard-output li.error-output {
+    padding: 8px 12px;
+    border: 1px solid #6a2828;
+    border-radius: 8px;
+    background: #3b1212;
+    color: #f3a4a4;
+    font-family: Consolas, monospace;
+}
+
 #registers {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

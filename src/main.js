@@ -100,6 +100,14 @@ class Processor {
         AR.textContent = this.addressRegister;
     }
 
+    errorOutput(errorName) {
+        const outputElement = document.getElementById("standard-output")
+        const outputValue = document.createElement("li")
+        outputElement.appendChild(outputValue)
+        outputValue.className = "error-output"
+        outputValue.textContent = errorName
+    }
+
     async execute() {
         while (this.executing) {
             await wait(500)
@@ -136,6 +144,17 @@ class Processor {
                         await this.input()
                     } else if (this.addressRegister === "02") {
                         this.output()
+                    }
+                    break;
+                case "4": // For Errors
+                    switch (this.addressRegister) {
+                        case "00":
+                            // Memory location doesn't exist (label or symbolic address)
+                            this.errorOutput("MemoryError")
+                            break;
+                        case "01":
+                            this.errorOutput("SyntaxError")
+                            break;
                     }
                     break;
             }

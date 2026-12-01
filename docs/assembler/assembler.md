@@ -52,3 +52,10 @@ A function that uses a linear search to determine the memory location associated
 The `convert` method iterates through `this.instructions` while `this.currentInstruction` is not `null`. It checks the class of each instruction and converts it into a three-character decimal machine-code string before storing it in the appropriate location in `MEMORY`.
 
 System instructions are stored directly using `INSTRUCTION_TABLE`. Assignment instructions store their value using `Assembler.format`. Branch instructions use `findMemoryLocation` to find the labelled memory location and combine it with the branch instruction code. Operator instructions use `findMemoryLocation` to find the associated variable's memory location and combine it with the operator instruction code.
+
+## Error Handeling
+
+Errors are caught and an error instruction is added into memory using the code `4xx`.
+
+* **`MemoryError`**: Catches references to lables and symbolic addresses that don't exist. Responds with **`400`**.
+* **`SyntaxError`**: Catches syntaxical errors. Responds with **`401`**.

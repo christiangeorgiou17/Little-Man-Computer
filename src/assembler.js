@@ -7,7 +7,7 @@ const INSTRUCTION_TABLE = {
     "SUB": "2",
     "STA": "3",
     "LDA": "5",
-    // Theres no 4?
+    // 4 for Errors
     "BRA": "6",
     "BRZ": "7",
     "BRP": "8",
@@ -78,11 +78,12 @@ export class Assembler {
                 }
             }
         }
+        return "EE"
     }
 
     convert() {
 
-        while (this.currentInstruction !== null && this.instructions !== "Error") {
+        while (this.currentInstruction !== null) {
             if (this.currentInstruction instanceof SystemInstruction) {
                 MEMORY[this.currentInstruction.memoryLocation] = INSTRUCTION_TABLE[this.currentInstruction.instruction]
                 this.advance()
@@ -91,13 +92,24 @@ export class Assembler {
                 this.advance()
             } else if (this.currentInstruction instanceof BranchInstruction) {
                 let branchLocation = this.findMemoryLocation(this.currentInstruction.branchTo, "BRANCH")
-                let formatted = INSTRUCTION_TABLE[this.currentInstruction.instruction] + Assembler.format(branchLocation, 2)
-                MEMORY[this.currentInstruction.memoryLocation] = formatted
+                if (branchLocation == "EE") {
+                    MEMORY[this.currentInstruction.memoryLocation] = "400"
+                } else {
+                    let formatted = INSTRUCTION_TABLE[this.currentInstruction.instruction] + Assembler.format(branchLocation, 2)
+                    MEMORY[this.currentInstruction.memoryLocation] = formatted
+                }
                 this.advance()
             } else if (this.currentInstruction instanceof OperatorInstruction) {
                 let varLocation = this.findMemoryLocation(this.currentInstruction.variable, "VAR")
-                let formatted = INSTRUCTION_TABLE[this.currentInstruction.instruction] + Assembler.format(varLocation, 2)
-                MEMORY[this.currentInstruction.memoryLocation] = formatted
+                if (varLocation == "EE") {
+                    MEMORY[this.currentInstruction.memoryLocation] = "400"
+                } else {
+                    let formatted = INSTRUCTION_TABLE[this.currentInstruction.instruction] + Assembler.format(varLocation, 2)
+                    MEMORY[this.currentInstruction.memoryLocation] = formatted
+                }
+                this.advance()
+            } else {
+                MEMORY[this.currentInstruction.memoryLocation] = "401"
                 this.advance()
             }
         }
